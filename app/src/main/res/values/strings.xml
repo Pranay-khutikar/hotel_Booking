@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">HotelBookingApp</string>
+    <string name="hotel_name">The Grand Sapphire</string>
+    <string name="hotel_location">Location</string>
+
+</resources>
