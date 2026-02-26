@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class AdminDashboardActivity extends AppCompatActivity {
 
-    CardView btnViewBookings, btnManageRooms; // 🔥 Added btnManageRooms
+    CardView btnViewBookings, btnManageRooms;
     MaterialButton btnLogout;
 
     @Override
@@ -16,16 +16,13 @@ public class AdminDashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_dashboard);
 
-        // Link IDs to the correct types defined in activity_admin_dashboard.xml
         btnViewBookings = findViewById(R.id.btnAdminViewBookings);
-        btnManageRooms = findViewById(R.id.btnAdminManageRooms); // 🔥 Added this line
+        btnManageRooms = findViewById(R.id.btnAdminManageRooms);
         btnLogout = findViewById(R.id.btnAdminLogout);
 
-        // Open View Reservations
         btnViewBookings.setOnClickListener(v ->
                 startActivity(new Intent(this, AdminViewBookingsActivity.class)));
 
-        // 🔥 NEW: Open Add/Manage Rooms Screen
         btnManageRooms.setOnClickListener(v ->
                 startActivity(new Intent(this, AdminAddRoomActivity.class)));
 

@@ -1,0 +1,18 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Empty star -->
+    <item
+        android:id="@android:id/background"
+        android:drawable="@drawable/ic_star_border"/>
+
+    <!-- Filled stars -->
+    <item android:id="@android:id/progress">
+        <clip android:drawable="@drawable/ic_star_filled"/>
+    </item>
+
+    <!-- Secondary progress (for half rating if needed) -->
+    <item android:id="@android:id/secondaryProgress">
+        <clip android:drawable="@drawable/ic_star_filled"/>
+    </item>
+
+</layer-list>

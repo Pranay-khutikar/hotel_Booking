@@ -3,9 +3,7 @@ package com.example.hotelbookingapp;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView; // Or com.google.android.material.card.MaterialCardView
 
 public class ContactActivity extends AppCompatActivity {
 
@@ -14,36 +12,38 @@ public class ContactActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_contact);
 
-        // We use FindViewById by index of the cards in the Layout
-        // (Since we didn't give them specific IDs in the XML, we can set OnClickListener on the parents)
-        // ideally, you should add IDs to the Cards in XML: id/cardPhone, id/cardEmail, id/cardMap
+        // Make sure you have added these IDs to your CardViews in activity_contact.xml
+        // android:id="@+id/cardPhone"
+        // android:id="@+id/cardEmail"
+        // android:id="@+id/cardMap"
 
-        // For now, let's assume you add IDs to the XML like this:
-        // Card 1: android:id="@+id/cardPhone"
-        // Card 2: android:id="@+id/cardEmail"
-        // Card 3: android:id="@+id/cardMap"
-
-        // OR simply display the page statically (it looks good).
-        // Here is the code IF you added IDs:
-
-        /*
+        // Phone Intent
         findViewById(R.id.cardPhone).setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_DIAL);
             intent.setData(Uri.parse("tel:+919876543210"));
             startActivity(intent);
         });
 
+        // Email Intent
         findViewById(R.id.cardEmail).setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_SENDTO);
-            intent.setData(Uri.parse("mailto:support@grandsapphire.com"));
+            intent.setData(Uri.parse("mailto:support@hotelapp.com"));
             startActivity(intent);
         });
 
+        // Map Intent
         findViewById(R.id.cardMap).setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW,
-                Uri.parse("geo:0,0?q=Nariman+Point,+Mumbai"));
-            startActivity(intent);
+            // Opens location in Google Maps
+            Uri gmmIntentUri = Uri.parse("geo:0,0?q=Gateway+of+India,+Mumbai");
+            Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
+            mapIntent.setPackage("com.google.android.apps.maps");
+
+            // Check if Maps is installed, otherwise just open browser
+            if (mapIntent.resolveActivity(getPackageManager()) != null) {
+                startActivity(mapIntent);
+            } else {
+                startActivity(new Intent(Intent.ACTION_VIEW, gmmIntentUri));
+            }
         });
-        */
     }
 }

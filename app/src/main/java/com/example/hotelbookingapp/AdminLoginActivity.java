@@ -7,10 +7,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -28,7 +26,6 @@ public class AdminLoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_login);
 
-        // Link UI components
         etUser = findViewById(R.id.etAdminUser);
         etPass = findViewById(R.id.etAdminPass);
         btnLogin = findViewById(R.id.btnAdminLogin);
@@ -46,21 +43,26 @@ public class AdminLoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Show loading state
+        // Firebase keys cannot contain these characters
+        if (user.contains(".") || user.contains("#") || user.contains("$") || user.contains("[") || user.contains("]")) {
+            Toast.makeText(this, "Invalid characters in username", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         progressBar.setVisibility(View.VISIBLE);
         btnLogin.setVisibility(View.INVISIBLE);
 
-        // 🔥 FIREBASE ADMIN CHECK
         DatabaseReference adminRef = FirebaseDatabase.getInstance().getReference("Admins");
 
         adminRef.child(user).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                // Reset loading state
                 progressBar.setVisibility(View.GONE);
                 btnLogin.setVisibility(View.VISIBLE);
 
                 if (snapshot.exists()) {
+                    // Assuming structure: Admins -> username -> password (String)
+                    // If you stored it as an object, change this line.
                     String dbPass = snapshot.getValue(String.class);
 
                     if (dbPass != null && dbPass.equals(pass)) {

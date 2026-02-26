@@ -1,8 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <string name="app_name">HotelBookingApp</string>
-    <string name="hotel_name">The Grand Sapphire</string>
-    <string name="hotel_location">Location</string>
-
+    <string name="app_name">Hotel Booking App</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
 </resources>

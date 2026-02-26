@@ -47,7 +47,7 @@ public class AdminAddRoomActivity extends AppCompatActivity {
             return;
         }
 
-        // 🔥 FIX: Mapping to your specific image names from the screenshot
+        // Map selection to specific image resource names
         String drawableName;
         if (type.equals("Deluxe Room")) {
             drawableName = "deluxe1";
@@ -61,11 +61,10 @@ public class AdminAddRoomActivity extends AppCompatActivity {
         roomMap.put("name", name);
         roomMap.put("price", "₹" + price);
         roomMap.put("type", type);
-        roomMap.put("imagePath", drawableName); // Saving "deluxe1" etc. as String
+        roomMap.put("imagePath", drawableName);
 
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference("Rooms");
 
-        // Disable button to prevent double clicks
         btnSave.setEnabled(false);
         btnSave.setText("SAVING...");
 
@@ -79,7 +78,6 @@ public class AdminAddRoomActivity extends AppCompatActivity {
         }).addOnFailureListener(e -> {
             btnSave.setEnabled(true);
             btnSave.setText("CONFIRM & SAVE");
-            // 🔥 This will tell you if the error is "Permission Denied"
             Toast.makeText(this, "Firebase Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
         });
     }

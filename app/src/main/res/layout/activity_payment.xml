@@ -5,68 +5,60 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="#0A1114"> <TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="Checkout"
-    android:textColor="#F5D76E"
-    android:textSize="28sp"
-    android:fontFamily="serif"
-    android:textStyle="bold"
-    android:letterSpacing="0.05"/>
+    android:background="@color/white">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Complete your booking"
-        android:textColor="#B0BEC5"
-        android:textSize="14sp"
+        android:text="Secure Checkout"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
         android:layout_marginBottom="32dp"/>
 
-    <com.google.android.material.card.MaterialCardView
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="16dp"
-        app:cardBackgroundColor="#152329"
-        app:strokeWidth="1dp"
-        app:strokeColor="#33F5D76E"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="@color/background_gray"
         android:layout_marginBottom="32dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp"
+            android:padding="24dp"
             android:gravity="center">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Total Payable Amount"
-                android:textColor="#90A4AE"
-                android:textSize="12sp"
+                android:text="Total Amount Payable"
+                android:textSize="14sp"
                 android:textAllCaps="true"
-                android:letterSpacing="0.1"/>
+                android:letterSpacing="0.1"
+                android:textColor="@color/purple_700"/>
 
             <TextView
                 android:id="@+id/txtAmount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="₹12,500"
-                android:textColor="#FFFFFF"
-                android:textSize="36sp"
+                android:text="₹0"
+                android:textSize="42sp"
                 android:textStyle="bold"
-                android:layout_marginTop="4dp"/>
+                android:textColor="@color/black"
+                android:layout_marginTop="8dp"/>
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+    </androidx.cardview.widget.CardView>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Select Payment Method"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
         android:textStyle="bold"
+        android:textColor="@color/black"
+        android:textSize="16sp"
         android:layout_marginBottom="16dp"/>
 
     <RadioGroup
@@ -76,37 +68,39 @@
         android:orientation="vertical">
 
         <RadioButton
-            android:id="@+id/radioUPI"
-            style="@style/PaymentRadioButton"
+            android:id="@+id/rbCard"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="UPI Payment (GPay, PhonePe)"
-            android:drawableStart="@android:drawable/ic_menu_send"
-            android:drawablePadding="16dp"
-            android:buttonTint="#F5D76E"/>
-
-        <RadioButton
-            android:id="@+id/radioCard"
-            style="@style/PaymentRadioButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_height="64dp"
             android:text="Credit / Debit Card"
-            android:drawableStart="@android:drawable/ic_menu_view"
-            android:drawablePadding="16dp"
-            android:buttonTint="#F5D76E"/>
+            android:paddingStart="16dp"
+            android:layout_marginBottom="12dp"
+            android:buttonTint="@color/purple_500"
+            android:textColor="@color/purple_500"
+            android:background="@drawable/glass_card"
+            android:backgroundTint="@color/background_gray"/>
 
         <RadioButton
-            android:id="@+id/radioCOD"
-            style="@style/PaymentRadioButton"
+            android:id="@+id/rbUpi"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:layout_height="64dp"
+            android:text="UPI (GPay / PhonePe)"
+            android:paddingStart="16dp"
+            android:textColor="@color/purple_500"
+            android:layout_marginBottom="12dp"
+            android:buttonTint="@color/purple_500"
+            android:background="@drawable/glass_card"
+            android:backgroundTint="@color/background_gray"/>
+
+        <RadioButton
+            android:id="@+id/rbCash"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
             android:text="Pay at Hotel"
-            android:drawableStart="@android:drawable/ic_dialog_map"
-            android:drawablePadding="16dp"
-            android:buttonTint="#F5D76E"/>
+            android:paddingStart="16dp"
+            android:textColor="@color/purple_500"
+            android:buttonTint="@color/purple_500"
+            android:background="@drawable/glass_card"
+            android:backgroundTint="@color/background_gray"/>
     </RadioGroup>
 
     <View
@@ -117,15 +111,15 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnPayNow"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="Proceed to Secure Payment"
-        android:textSize="16sp"
+        android:layout_height="64dp"
+        android:text="Complete Booking"
+        android:textSize="18sp"
         android:textStyle="bold"
-        android:textColor="#1B1F23"
-        app:backgroundTint="#F5D76E"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/purple_500"
         app:cornerRadius="16dp"
-        app:rippleColor="#FFFFFF"
-        android:insetBottom="0dp"
-        android:insetTop="0dp"/>
+        app:elevation="4dp"
+        app:rippleColor="@color/teal_200"
+        android:textAllCaps="false"/>
 
 </LinearLayout>
