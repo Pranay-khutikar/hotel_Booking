@@ -42,19 +42,22 @@ public class RegisterActivity extends AppCompatActivity {
                 return;
             }
 
-            // 🔥 FIREBASE REGISTRATION
             mAuth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(this, task -> {
                         if (task.isSuccessful()) {
                             Toast.makeText(this, "Account Created!", Toast.LENGTH_SHORT).show();
                             startActivity(new Intent(this, HotelHomeActivity.class));
-                            finishAffinity(); // Clear back stack
+                            finish();
                         } else {
-                            Toast.makeText(this, "Registration Failed: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+                            String error = task.getException() != null ? task.getException().getMessage() : "Registration Failed";
+                            Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
                         }
                     });
         });
 
-        tvLoginLink.setOnClickListener(v -> finish()); // Go back to Login
+        tvLoginLink.setOnClickListener(v -> {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+        });
     }
 }

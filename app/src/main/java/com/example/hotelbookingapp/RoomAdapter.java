@@ -7,16 +7,22 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder> {
 
     Context context;
     List<RoomModel> roomList;
+
+    // 🔥 1. Add Random instance
+    Random random = new Random();
 
     public RoomAdapter(Context context, List<RoomModel> roomList) {
         this.context = context;
@@ -34,58 +40,89 @@ public class RoomAdapter extends RecyclerView.Adapter<RoomAdapter.RoomViewHolder
     public void onBindViewHolder(@NonNull RoomViewHolder holder, int position) {
         RoomModel room = roomList.get(position);
 
-        // Set Basic Data
         holder.txtRoomName.setText(room.getName());
         holder.txtRoomPrice.setText(room.getPrice());
         holder.txtRoomType.setText(room.getType());
 
-        // Dynamic Image Loading
-        String imageName = room.getImagePath();
-        int resId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
+        // 🔥 2. GENERATE RANDOM IMAGE NAME
+        // Instead of getting the static image from the model, we pick a random one based on category
+        String randomImageName = getRandomImageForCategory(room.getType());
+
+        // 🔥 3. LOAD THE IMAGE DYNAMICALLY
+        int resId = context.getResources().getIdentifier(randomImageName, "drawable", context.getPackageName());
         if (resId != 0) {
             holder.imgRoom.setImageResource(resId);
         } else {
-            holder.imgRoom.setImageResource(R.drawable.hotel1); // Fallback image
+            holder.imgRoom.setImageResource(R.drawable.hotel1); // Fallback
         }
 
-        // 🔥 CLICK LISTENER FIX 🔥
         holder.itemView.setOnClickListener(v -> {
-            Intent intent;
+            try {
+                Intent intent;
+                String type = room.getType() != null ? room.getType() : "";
 
-            // Logic: If it's a "Suite", open the Full Details page. Otherwise, open Standard Details.
-            // (Ensure your room type in Firebase contains the word "Suite" if you want the full view)
-            if (room.getType() != null && room.getType().contains("Suite")) {
-                intent = new Intent(context, RoomFullDetailsActivity.class);
+                // Check for "Suite" to determine which layout to open
+                if (type.toLowerCase().contains("suite")) {
+                    intent = new Intent(context, RoomFullDetailsActivity.class);
+                    // Pass Suite-specific mock data
+                    intent.putExtra("capacity", "4 Guests");
+                    intent.putExtra("size", "500 sq.ft");
+                    intent.putExtra("bed", "King Size Bed");
+                    intent.putExtra("view", "Ocean Front");
+                    intent.putExtra("offer", "15% OFF");
+                    intent.putExtra("refund", "Fully Refundable");
+                    intent.putExtra("ac", "Centralized Climate Control");
+                    intent.putExtra("amenities", "Mini-bar, Jacuzzi, Smart TV");
+                } else {
+                    intent = new Intent(context, RoomDetailsActivity.class);
+                }
 
-                // Pass Extra Features for Suites
-                intent.putExtra("capacity", "4 Guests");
-                intent.putExtra("size", "500 sq.ft");
-                intent.putExtra("bed", "King Size Bed");
-                intent.putExtra("view", "Ocean Front");
-                intent.putExtra("offer", "15% OFF");
-                intent.putExtra("refund", "Fully Refundable");
-                intent.putExtra("ac", "Centralized Climate Control");
-                intent.putExtra("amenities", "Mini-bar, Jacuzzi, Smart TV");
-            } else {
-                // For "Deluxe Room" or "Family Room"
-                intent = new Intent(context, RoomFullDetailsActivity.class);
+                // Pass Common Data
+                intent.putExtra("roomName", room.getName());
+                // Handle "₹" symbol if present in price to avoid double symbols later
+                intent.putExtra("price", room.getPrice());
+                // Use Name as ID if logic requires it
+                intent.putExtra("roomId", room.getName());
+                intent.putExtra("type", room.getType());
+
+                // 🔥 4. PASS THE SELECTED RANDOM IMAGE
+                // This ensures the details page shows the EXACT same image the user clicked on
+                intent.putExtra("imageName", randomImageName);
+
+                context.startActivity(intent);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                Toast.makeText(context, "Error opening room: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             }
-
-            // Pass Common Data needed for Booking
-            intent.putExtra("roomName", room.getName());
-            intent.putExtra("price", room.getPrice());
-            // 🔥 CRITICAL: We pass the Room Name as the ID if the ID is missing
-            intent.putExtra("roomId", room.getName());
-            intent.putExtra("type", room.getType());
-            intent.putExtra("imageName", imageName);
-
-            context.startActivity(intent);
         });
     }
 
     @Override
     public int getItemCount() {
         return roomList != null ? roomList.size() : 0;
+    }
+
+    // 🔥 5. HELPER FUNCTION TO PICK RANDOM IMAGES
+    private String getRandomImageForCategory(String category) {
+        if (category == null) return "hotel1";
+
+        String lowerCat = category.toLowerCase();
+
+        // Ensure you have these image files in your drawable folder!
+        // e.g., deluxe1.jpg, deluxe2.jpg, luxury1.jpg...
+        if (lowerCat.contains("deluxe")) {
+            List<String> images = Arrays.asList("deluxe1", "deluxe2", "deluxe3");
+            return images.get(random.nextInt(images.size()));
+        } else if (lowerCat.contains("luxury")) {
+            List<String> images = Arrays.asList("luxury1", "luxury2", "luxury3");
+            return images.get(random.nextInt(images.size()));
+        } else if (lowerCat.contains("family")) {
+            List<String> images = Arrays.asList("family1", "family2", "family3");
+            return images.get(random.nextInt(images.size()));
+        } else {
+            return "hotel1"; // Default fallback
+        }
     }
 
     public static class RoomViewHolder extends RecyclerView.ViewHolder {

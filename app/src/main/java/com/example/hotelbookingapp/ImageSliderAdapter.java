@@ -7,16 +7,43 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class ImageSliderAdapter extends RecyclerView.Adapter<ImageSliderAdapter.SliderViewHolder> {
-
     private Context context;
     private List<Integer> images;
 
-    public ImageSliderAdapter(Context context, List<Integer> images) {
+    public ImageSliderAdapter(Context context) {
         this.context = context;
-        this.images = images;
+        this.images = new ArrayList<>();
+        loadRandomImages();
+    }
+
+    private void loadRandomImages() {
+        // Reflection: Find all drawables starting with "img"
+        Field[] drawablesFields = R.drawable.class.getFields();
+        for (Field field : drawablesFields) {
+            try {
+                String name = field.getName();
+                if (name.startsWith("img")) {
+                    images.add(field.getInt(null));
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        // Shuffle images for the random effect
+        Collections.shuffle(images);
+
+        // Fallback if no "img_" files are found
+        if (images.isEmpty()) {
+            images.add(R.drawable.hotel1);
+        }
     }
 
     @NonNull

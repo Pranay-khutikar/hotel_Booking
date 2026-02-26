@@ -1,87 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A1114"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/white">
 
-    <LinearLayout
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Add New Room"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fill in the details to list a new property"
+        android:textColor="@color/purple_700"
+        android:textSize="14sp"
+        android:layout_marginBottom="32dp"/>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:layout_marginBottom="16dp"
+        android:hint="Room Name (e.g. Ocean View 101)"
+        app:startIconDrawable="@android:drawable/ic_menu_edit"
+        app:startIconTint="@color/purple_500"
+        android:textColorHint="@color/purple_500"
+        app:boxStrokeColor="@color/purple_500"
+        app:hintTextColor="@color/purple_500"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="New Inventory"
-            android:textColor="#F5D76E"
-            android:textSize="28sp"
-            android:fontFamily="serif"
-            android:textStyle="bold"
-            android:layout_marginTop="20dp"/>
-
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <EditText
+            android:id="@+id/etAddRoomName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:hint="Room Number (e.g. D101)"
-            app:boxStrokeColor="#F5D76E"
-            app:hintTextColor="#F5D76E">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etAddRoomName"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"/>
-        </com.google.android.material.textfield.TextInputLayout>
+            android:inputType="textCapWords"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:hint="Price per night (₹)"
+        app:startIconDrawable="@android:drawable/ic_menu_send"
+        app:startIconTint="@color/purple_500"
+        app:boxStrokeColor="@color/purple_500"
+        app:hintTextColor="@color/purple_500"
+        android:textColorHint="@color/purple_500"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+        <EditText
+            android:id="@+id/etAddRoomPrice"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="Price (₹)"
-            app:boxStrokeColor="#F5D76E"
-            app:hintTextColor="#F5D76E">
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etAddRoomPrice"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
-                android:inputType="number"/>
-        </com.google.android.material.textfield.TextInputLayout>
+            android:inputType="number"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Category (Sets Image Automatically)"
-            android:textColor="#F5D76E"
-            android:layout_marginTop="24dp"/>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Category"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:layout_marginBottom="12dp"/>
 
-        <com.google.android.material.card.MaterialCardView
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginBottom="40dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="2dp"
+        app:cardBackgroundColor="@color/background_gray">
+
+        <Spinner
+            android:id="@+id/spinnerRoomType"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="8dp"
-            app:cardBackgroundColor="#152329"
-            app:cardCornerRadius="8dp">
-            <Spinner
-                android:id="@+id/spinnerRoomType"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:backgroundTint="#F5D76E"/>
-        </com.google.android.material.card.MaterialCardView>
+            android:layout_height="match_parent"
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddRoomSubmit"
-            android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_marginTop="40dp"
-            android:text="CONFIRM &amp; SAVE"
-            app:backgroundTint="#F5D76E"
-            android:textColor="#0A1114"
-            app:cornerRadius="12dp"/>
 
-    </LinearLayout>
-</ScrollView>
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
+    </androidx.cardview.widget.CardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAddRoomSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:text="Confirm &amp; Save"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/purple_500"
+        app:cornerRadius="16dp"
+        app:elevation="4dp"
+        app:rippleColor="@color/teal_200"
+        android:textAllCaps="false"/>
+
+</LinearLayout>

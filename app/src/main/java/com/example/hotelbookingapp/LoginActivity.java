@@ -59,14 +59,13 @@ public class LoginActivity extends AppCompatActivity {
                     });
         });
 
-        // Register Link Logic
-        txtRegisterLink.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
-            startActivity(intent);
-        });
+        // Navigation Links
+        txtRegisterLink.setOnClickListener(v ->
+                startActivity(new Intent(LoginActivity.this, RegisterActivity.class))
+        );
 
-        // Admin Link Logic
         txtAdminLink.setOnClickListener(v ->
-                startActivity(new Intent(LoginActivity.this, AdminLoginActivity.class)));
+                startActivity(new Intent(LoginActivity.this, AdminLoginActivity.class))
+        );
     }
 }

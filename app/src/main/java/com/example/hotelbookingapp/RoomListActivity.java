@@ -1,25 +1,23 @@
 package com.example.hotelbookingapp;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.Query;
-import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.database.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class RoomListActivity extends AppCompatActivity {
 
-    RecyclerView recyclerView;
-    RoomAdapter adapter;
-    List<RoomModel> roomList;
+    private RecyclerView recyclerView;
+    private RoomAdapter adapter;
+    private List<RoomModel> roomList;
+    private ProgressBar progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,36 +25,46 @@ public class RoomListActivity extends AppCompatActivity {
         setContentView(R.layout.activity_room_list);
 
         recyclerView = findViewById(R.id.recyclerRooms);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        progressBar = findViewById(R.id.progressBar);
 
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         roomList = new ArrayList<>();
         adapter = new RoomAdapter(this, roomList);
         recyclerView.setAdapter(adapter);
 
         String category = getIntent().getStringExtra("category");
-        if (category == null) category = "Deluxe Room";
+        final String queryCategory = (category != null) ? category : "Deluxe Room";
 
-        // 🔥 FIREBASE: Fetch rooms matching the selected category
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("Rooms");
-        Query query = ref.orderByChild("type").equalTo(category);
+        fetchFirebaseData(queryCategory);
+    }
+
+    private void fetchFirebaseData(String category) {
+        progressBar.setVisibility(View.VISIBLE);
+        DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("Rooms");
+
+        // Querying rooms by type
+        Query query = dbRef.orderByChild("type").equalTo(category);
 
         query.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 roomList.clear();
-                for (DataSnapshot data : snapshot.getChildren()) {
-                    RoomModel room = data.getValue(RoomModel.class);
+                for (DataSnapshot postSnapshot : snapshot.getChildren()) {
+                    RoomModel room = postSnapshot.getValue(RoomModel.class);
                     roomList.add(room);
                 }
                 adapter.notifyDataSetChanged();
+                progressBar.setVisibility(View.GONE);
+
                 if (roomList.isEmpty()) {
-                    Toast.makeText(RoomListActivity.this, "No rooms available in this category.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(RoomListActivity.this, "No " + category + "s found.", Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(RoomListActivity.this, "Database Error: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                progressBar.setVisibility(View.GONE);
+                Toast.makeText(RoomListActivity.this, "Database Error", Toast.LENGTH_SHORT).show();
             }
         });
     }

@@ -1,22 +1,23 @@
 package com.example.hotelbookingapp;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.button.MaterialButton;
 import java.util.List;
 
 public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingViewHolder> {
+    private Context context;
+    private List<BookingModel> bookingList;
 
-    Context context;
-    List<BookingModel> list;
-
-    public BookingAdapter(Context context, List<BookingModel> list) {
+    public BookingAdapter(Context context, List<BookingModel> bookingList) {
         this.context = context;
-        this.list = list;
+        this.bookingList = bookingList;
     }
 
     @NonNull
@@ -28,22 +29,35 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
 
     @Override
     public void onBindViewHolder(@NonNull BookingViewHolder holder, int position) {
-        BookingModel model = list.get(position);
+        BookingModel model = bookingList.get(position);
 
         holder.roomName.setText(model.getRoomName());
-        holder.price.setText("₹" + model.getPrice());
-        holder.checkIn.setText("In: " + model.getCheckIn());
-        holder.checkOut.setText("Out: " + model.getCheckOut());
-        holder.status.setText("• " + model.getStatus());
+        holder.price.setText(model.getPrice());
+        holder.checkIn.setText(model.getCheckIn());
+        holder.checkOut.setText(model.getCheckOut());
+        holder.status.setText(model.getStatus());
+// Inside onBindViewHolder
+        holder.checkIn.setText(model.getCheckIn());
+        holder.checkOut.setText(model.getCheckOut());
+
+// If you added IDs for time in booking_item.xml:
+// holder.checkInTime.setText(model.getCheckInTime());
+// holder.checkOutTime.setText(model.getCheckOutTime());
+        // Handle Review Button Click
+        holder.btnRateStay.setOnClickListener(v -> {
+            Intent intent = new Intent(context, AddReviewActivity.class);
+            // Pass the Room ID so the review is saved to the correct room node
+            intent.putExtra("roomId", model.getRoomId());
+            context.startActivity(intent);
+        });
     }
 
     @Override
-    public int getItemCount() {
-        return list.size();
-    }
+    public int getItemCount() { return bookingList.size(); }
 
-    public static class BookingViewHolder extends RecyclerView.ViewHolder {
+    static class BookingViewHolder extends RecyclerView.ViewHolder {
         TextView roomName, price, checkIn, checkOut, status;
+        MaterialButton btnRateStay;
 
         public BookingViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -52,6 +66,8 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.BookingV
             checkIn = itemView.findViewById(R.id.bkCheckIn);
             checkOut = itemView.findViewById(R.id.bkCheckOut);
             status = itemView.findViewById(R.id.bkStatus);
+
+            btnRateStay = itemView.findViewById(R.id.btnRateStay);
         }
     }
 }

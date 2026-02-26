@@ -1,118 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A1114">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@color/white">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/login_overlay_gradient"
-        android:alpha="0.6"/>
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/baseline_supervised_user_circle_24"
+        app:tint="@color/purple_500"
+        android:layout_marginBottom="16dp"/>
 
-    <LinearLayout
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Admin Portal"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Secure access for management"
+        android:textColor="@color/purple_700"
+        android:textSize="14sp"
+        android:layout_marginBottom="32dp"/>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:layout_marginHorizontal="30dp"
-        android:orientation="vertical"
-        android:background="@drawable/glass_card"
-        android:padding="32dp"
-        android:elevation="10dp">
+        android:layout_marginBottom="16dp"
+        android:hint="Admin Username"
+        app:startIconDrawable="@drawable/ic_user"
+        app:startIconTint="@color/purple_500"
+        app:boxStrokeColor="@color/purple_500"
+        app:hintTextColor="@color/purple_500"
+        android:textColorHint="@color/purple_500"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-        <ImageView
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:layout_gravity="center"
-            android:src="@android:drawable/ic_lock_idle_lock"
-            app:tint="#F5D76E"
-            android:layout_marginBottom="16dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ADMIN PORTAL"
-            android:textSize="24sp"
-            android:fontFamily="serif"
-            android:textStyle="bold"
-            android:textColor="#F5D76E"
-            android:layout_gravity="center"
-            android:letterSpacing="0.1"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Authorized Personnel Only"
-            android:textColor="#90A4AE"
-            android:textSize="12sp"
-            android:layout_gravity="center"
-            android:layout_marginBottom="35dp"/>
-
-        <com.google.android.material.textfield.TextInputLayout
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etAdminUser"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Admin ID"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxStrokeColor="#F5D76E"
-            app:hintTextColor="#F5D76E"
-            app:startIconDrawable="@android:drawable/ic_menu_myplaces"
-            app:startIconTint="#F5D76E"
-            android:textColorHint="#90A4AE"
-            app:boxBackgroundColor="#1A000000">
+            android:inputType="text"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etAdminUser"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
-                android:inputType="text"/>
-        </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:hint="Admin Password"
+        app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
+        app:startIconTint="@color/purple_500"
+        app:endIconMode="password_toggle"
+        app:endIconTint="@color/purple_700"
+        app:boxStrokeColor="@color/purple_500"
+        app:hintTextColor="@color/purple_500"
+        android:textColorHint="@color/purple_500"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-        <com.google.android.material.textfield.TextInputLayout
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etAdminPass"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="Secure Key"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxStrokeColor="#F5D76E"
-            app:hintTextColor="#F5D76E"
-            app:startIconDrawable="@android:drawable/ic_secure"
-            app:startIconTint="#F5D76E"
-            app:endIconMode="password_toggle"
-            app:endIconTint="#F5D76E"
-            android:textColorHint="#90A4AE"
-            app:boxBackgroundColor="#1A000000">
+            android:inputType="textPassword"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etAdminPass"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
-                android:inputType="textPassword"/>
-        </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdminLogin"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Enter Dashboard"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/black"
+        app:cornerRadius="12dp"
+        app:elevation="4dp"
+        app:rippleColor="@color/teal_200"
+        android:textAllCaps="false"/>
 
-        <ProgressBar
-            android:id="@+id/adminLoginProgress"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_gravity="center"
-            android:layout_marginTop="20dp"
-            android:visibility="gone"
-            android:indeterminateTint="#F5D76E" />
+    <ProgressBar
+        android:id="@+id/adminLoginProgress"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="16dp"
+        android:indeterminateTint="@color/purple_500"
+        android:visibility="gone"/>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAdminLogin"
-            android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="20dp"
-            android:text="ACCESS DASHBOARD"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:textColor="#0A1114"
-            app:backgroundTint="#F5D76E"
-            app:cornerRadius="8dp"
-            app:rippleColor="#FFFFFF"/>
-
-    </LinearLayout>
-</RelativeLayout>
+</LinearLayout>

@@ -1,261 +1,215 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A1114"
+    android:background="@color/white"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingBottom="40dp">
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="300dp">
+            android:layout_height="350dp">
 
             <androidx.viewpager2.widget.ViewPager2
                 android:id="@+id/roomImageSlider"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bottom_gradient"/>
+
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/sliderIndicator"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom|center_horizontal"
+                android:layout_height="12dp"
+                android:layout_gravity="bottom|center"
+                android:layout_marginBottom="20dp"
                 android:background="@android:color/transparent"
                 app:tabBackground="@drawable/indicator_selector"
                 app:tabIndicatorHeight="0dp"
-                app:tabGravity="center" />
+                app:tabGravity="center"
+                app:tabMode="fixed"
+                app:tabPaddingStart="4dp"
+                app:tabPaddingEnd="4dp"
+                app:tabMaxWidth="12dp"
+                app:tabRippleColor="@null"/>
         </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp"
-            android:background="@drawable/rounded_top_corners_large"
-            android:layout_marginTop="-30dp">
+            android:padding="24dp">
 
             <TextView
                 android:id="@+id/fullName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Premium Executive Suite"
-                android:textSize="26sp"
-                android:fontFamily="serif"
-                android:textStyle="bold"
-                android:textColor="#F5D76E" />
+                android:text="Luxury Ocean Suite"
+                android:textSize="30sp"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/black"/>
 
             <TextView
                 android:id="@+id/fullId"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="REF: GS-9920"
-                android:textColor="#90A4AE"
-                android:textSize="12sp"
-                android:letterSpacing="0.1" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="12dp"
-                android:gravity="bottom">
-
-                <TextView
-                    android:id="@+id/fullPrice"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="₹12,500"
-                    android:textColor="#FFFFFF"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/fullOffer"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="20% OFF"
-                    android:textColor="#FF5252"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:text="Room ID: 204"
+                android:textColor="@color/purple_700"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:letterSpacing="0.1"
+                android:layout_marginBottom="12dp"/>
 
             <TextView
-                android:id="@+id/txtAvailabilityStatus"
+                android:id="@+id/fullPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="● Available Now"
-                android:textColor="#00FFAA"
-                android:textStyle="bold"
-                android:background="#1A00FFAA"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="4dp"
-                android:layout_marginTop="8dp"/>
+                android:text="₹8000 / Night"
+                android:textSize="24sp"
+                android:textColor="@color/teal_700"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginBottom="24dp"/>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="20dp"
-                android:background="#1AFFFFFF" />
-
-            <LinearLayout
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:baselineAligned="false">
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#F8F9FA"
+                android:layout_marginBottom="24dp">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-                    <TextView
-                        android:text="CHECK-IN / OUT"
-                        android:textColor="#F5D76E"
-                        android:textSize="10sp"
-                        android:textStyle="bold"/>
-                    <TextView
-                        android:text="12:00 PM / 11:00 AM"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:layout_marginTop="4dp"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="end">
-                    <TextView
-                        android:text="LOCATION"
-                        android:textColor="#F5D76E"
-                        android:textSize="10sp"
-                        android:textStyle="bold"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Executive Floor"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:layout_marginTop="4dp"/>
-                </LinearLayout>
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="20dp"
-                android:background="#1AFFFFFF" />
-
-            <GridLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:columnCount="2"
-                android:alignmentMode="alignMargins"
-                android:rowOrderPreserved="false">
-
-                <LinearLayout style="@style/FeatureItemStyle">
-                    <TextView style="@style/FeatureLabelStyle" android:text="CAPACITY" />
-                    <TextView android:id="@+id/fullCapacity" style="@style/FeatureValueStyle" android:text="Up to 3 Adults" />
-                </LinearLayout>
-                <LinearLayout style="@style/FeatureItemStyle">
-                    <TextView style="@style/FeatureLabelStyle" android:text="ROOM SIZE" />
-                    <TextView android:id="@+id/fullSize" style="@style/FeatureValueStyle" android:text="450 sq ft" />
-                </LinearLayout>
-                <LinearLayout style="@style/FeatureItemStyle">
-                    <TextView style="@style/FeatureLabelStyle" android:text="BED TYPE" />
-                    <TextView android:id="@+id/fullBed" style="@style/FeatureValueStyle" android:text="King Size" />
-                </LinearLayout>
-                <LinearLayout style="@style/FeatureItemStyle">
-                    <TextView style="@style/FeatureLabelStyle" android:text="VIEW" />
-                    <TextView android:id="@+id/fullView" style="@style/FeatureValueStyle" android:text="Ocean Front" />
-                </LinearLayout>
-            </GridLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="20dp"
-                android:background="#1AFFFFFF"
-                android:padding="12dp"
-                android:gravity="center_vertical">
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@android:drawable/ic_menu_info_details"
-                    app:tint="#F5D76E"/>
-                <LinearLayout
+                <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_marginStart="12dp">
-                    <TextView
-                        android:text="Cancellation Policy"
-                        android:textColor="#FFFFFF"
-                        android:textStyle="bold"/>
-                    <TextView
-                        android:id="@+id/fullRefund"
-                        android:text="Free cancellation up to 24hrs before check-in."
-                        android:textColor="#B0BEC5"
-                        android:textSize="12sp"/>
-                </LinearLayout>
-            </LinearLayout>
+                    android:columnCount="2"
+                    android:padding="12dp">
+
+                    <TextView android:id="@+id/fullCapacity" android:text="4 Guests" android:layout_columnWeight="1" android:layout_margin="8dp" android:drawableStart="@drawable/baseline_supervised_user_circle_24" android:drawablePadding="12dp" android:textColor="@color/black" android:textSize="14sp"/>
+                    <TextView android:id="@+id/fullSize" android:text="500 sq.ft" android:layout_columnWeight="1" android:layout_margin="8dp" android:drawableStart="@android:drawable/ic_menu_info_details" android:drawablePadding="12dp" android:textColor="@color/black" android:textSize="14sp"/>
+                    <TextView android:id="@+id/fullBed" android:text="King Bed" android:layout_columnWeight="1" android:layout_margin="8dp" android:drawableStart="@android:drawable/ic_menu_compass" android:drawablePadding="12dp" android:textColor="@color/black" android:textSize="14sp"/>
+                    <TextView android:id="@+id/fullView" android:text="Ocean View" android:layout_columnWeight="1" android:layout_margin="8dp" android:drawableStart="@android:drawable/ic_menu_gallery" android:drawablePadding="12dp" android:textColor="@color/black" android:textSize="14sp"/>
+
+                    <TextView android:id="@+id/fullAC" android:text="Central AC" android:layout_columnWeight="1" android:layout_margin="8dp" android:drawableStart="@android:drawable/ic_menu_slideshow" android:drawablePadding="12dp" android:textColor="@color/black" android:textSize="14sp"/>
+                    <TextView android:id="@+id/fullOffer" android:text="15% Off" android:layout_columnWeight="1" android:layout_margin="8dp" android:drawableStart="@android:drawable/btn_star_big_on" android:drawablePadding="12dp" android:textColor="@color/teal_700" android:textStyle="bold" android:textSize="14sp"/>
+                </GridLayout>
+            </androidx.cardview.widget.CardView>
 
             <TextView
-                android:id="@+id/fullAC"
-                android:layout_width="match_parent"
+                android:text="Amenities"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Centralized Air Conditioning"
-                android:textColor="#CFD8DC"
-                android:textSize="14sp"
-                android:drawableStart="@android:drawable/btn_star_big_on"
-                android:drawablePadding="8dp"
-                app:drawableTint="#F5D76E" />
+                android:layout_marginBottom="8dp"/>
 
             <TextView
                 android:id="@+id/fullAmenities"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Mini-bar, Safe, Coffee Maker, WiFi"
-                android:textColor="#90A4AE"
-                android:textSize="14sp" />
+                android:text="Wifi, Jacuzzi, Mini-bar, Room Service"
+                android:textColor="#555555"
+                android:background="@drawable/glass_card"
+                android:backgroundTint="#F0F0F0"
+                android:padding="16dp"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="24dp"/>
 
-            <TextView
-                android:text="GUEST REVIEWS"
-                android:textColor="#F5D76E"
-                android:textSize="11sp"
-                android:layout_marginTop="24dp"
-                android:textStyle="bold"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+
+                <TextView
+                    android:id="@+id/txtAvailabilityStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Available"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:background="@drawable/glass_card"
+                    android:backgroundTint="@color/teal_700"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="6dp"/>
+
+                <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+
+                <TextView
+                    android:id="@+id/fullRefund"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Fully Refundable"
+                    android:textColor="@color/purple_700"
+                    android:textSize="12sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#EEEEEE"
+                android:layout_marginBottom="24dp"/>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/reviewHeader"
+                    android:text="Guest Experiences"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/txtReviewCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="See All"
+                    android:textColor="@color/purple_500"
+                    android:textStyle="bold"
+                    android:textSize="14sp"/>
+            </RelativeLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerReviews"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:nestedScrollingEnabled="false"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBookNow"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
+                android:layout_height="70dp"
+                android:text="Confirm Luxury Booking"
+                android:textSize="18sp"
+                android:fontFamily="sans-serif-black"
+                app:cornerRadius="20dp"
+                app:backgroundTint="@color/purple_500"
+                app:rippleColor="@color/teal_200"
                 android:layout_marginTop="32dp"
-                android:text="Reserve Now"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#1B1F23"
-                app:backgroundTint="#F5D76E"
-                app:cornerRadius="16dp"
-                app:rippleColor="#FFFFFF" />
+                android:textAllCaps="false"
+                app:elevation="8dp"/>
 
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

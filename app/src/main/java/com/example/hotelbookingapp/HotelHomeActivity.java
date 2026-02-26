@@ -4,13 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
-import androidx.cardview.widget.CardView; // ✅ REQUIRED IMPORT
+import androidx.cardview.widget.CardView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class HotelHomeActivity extends AppCompatActivity {
 
-    // ✅ FIX: These must be CardView, NOT LinearLayout
     CardView btnViewRooms, btnMyBookings, btnContact;
     ImageView btnLogout;
 
@@ -19,25 +18,23 @@ public class HotelHomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_hotel_home);
 
-        // Initialize Views
         btnViewRooms = findViewById(R.id.btnViewRooms);
         btnMyBookings = findViewById(R.id.btnMyBookings);
         btnContact = findViewById(R.id.btnContact);
         btnLogout = findViewById(R.id.btnLogout);
 
-        // Navigation
-        btnViewRooms.setOnClickListener(v -> {
-            Intent intent = new Intent(HotelHomeActivity.this, HotelListActivity.class);
-            startActivity(intent);
-        });
+        btnViewRooms.setOnClickListener(v ->
+                startActivity(new Intent(HotelHomeActivity.this, HotelListActivity.class))
+        );
 
         btnMyBookings.setOnClickListener(v ->
-                startActivity(new Intent(this, MyBookingsActivity.class)));
+                startActivity(new Intent(this, MyBookingsActivity.class))
+        );
 
         btnContact.setOnClickListener(v ->
-                startActivity(new Intent(this, ContactActivity.class)));
+                startActivity(new Intent(this, ContactActivity.class))
+        );
 
-        // Logout Logic
         btnLogout.setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
             Intent intent = new Intent(HotelHomeActivity.this, LoginActivity.class);
@@ -46,7 +43,6 @@ public class HotelHomeActivity extends AppCompatActivity {
             finish();
         });
 
-        // Animations
         addClickAnimation(btnViewRooms);
         addClickAnimation(btnMyBookings);
         addClickAnimation(btnContact);

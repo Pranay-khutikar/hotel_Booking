@@ -1,97 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/login_bg">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@color/white">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/login_overlay_gradient" />
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/ic_user"
+        app:tint="@color/purple_500"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/indicator_selector"
+        android:backgroundTint="@color/background_gray"
+        android:padding="16dp"/>
 
-    <LinearLayout
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Create Account"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Join us for a seamless booking experience"
+        android:textColor="@color/purple_700"
+        android:textSize="14sp"
+        android:layout_marginBottom="40dp"
+        android:gravity="center"/>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:layout_marginHorizontal="30dp"
-        android:orientation="vertical"
-        android:background="@drawable/glass_card"
-        android:padding="32dp"
-        android:elevation="15dp">
+        android:layout_marginBottom="16dp"
+        android:hint="Email Address"
+        app:startIconDrawable="@android:drawable/ic_dialog_email"
+        app:startIconTint="@color/purple_500"
+        app:boxStrokeColor="@color/purple_500"
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="CREATE ACCOUNT"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#F5D76E"
-            android:layout_gravity="center"
-            android:layout_marginBottom="30dp"/>
+        android:textColorHint="@color/purple_500"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-        <com.google.android.material.textfield.TextInputLayout
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etRegEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Email Address"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxStrokeColor="#E1B12C"
-            app:hintTextColor="#F5D76E"
-            app:startIconDrawable="@android:drawable/ic_dialog_email"
-            app:startIconTint="#E1B12C"
-            app:boxBackgroundColor="#1A000000">
+            android:inputType="textEmailAddress"
+            android:textColor="@color/black" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etRegEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
-                android:inputType="textEmailAddress"/>
-        </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:hint="Create Password"
+        app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
+        app:startIconTint="@color/purple_500"
+        app:endIconMode="password_toggle"
+        app:boxStrokeColor="@color/purple_500"
+        app:endIconTint="@color/purple_700"
+        android:textColorHint="@color/purple_500"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
-        <com.google.android.material.textfield.TextInputLayout
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etRegPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:hint="Create Password"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-            app:boxStrokeColor="#E1B12C"
-            app:hintTextColor="#F5D76E"
-            app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
-            app:startIconTint="#E1B12C"
-            app:endIconMode="password_toggle"
-            app:endIconTint="#E1B12C"
-            app:boxBackgroundColor="#1A000000">
+            android:inputType="textPassword"
+            android:textColor="@color/black" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etRegPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="#FFFFFF"
-                android:inputType="textPassword"/>
-        </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRegister"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:text="Register"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        app:backgroundTint="@color/purple_500"
+        app:cornerRadius="16dp"
+        app:elevation="4dp"
+        app:rippleColor="@color/teal_200"
+        android:textAllCaps="false"
+        android:layout_marginBottom="16dp"/>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRegister"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="30dp"
-            android:text="SIGN UP"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="#1B1F23"
-            app:backgroundTint="#F5D76E"
-            app:cornerRadius="30dp"/>
+    <TextView
+        android:id="@+id/tvLoginLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Already have an account? Login"
+        android:textColor="@color/purple_700"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:padding="8dp"/>
 
-        <TextView
-            android:id="@+id/tvLoginLink"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Already have an account? Login"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:layout_gravity="center"
-            android:layout_marginTop="20dp"/>
-
-    </LinearLayout>
-</RelativeLayout>
+</LinearLayout>

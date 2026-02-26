@@ -5,60 +5,56 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
-
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
-
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import com.google.firebase.database.*;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class RoomFullDetailsActivity extends AppCompatActivity {
 
-    // Slider & Reviews
-    ViewPager2 roomImageSlider;
-    TabLayout sliderIndicator;
-    RecyclerView recyclerReviews;
+    private ViewPager2 roomImageSlider;
+    private TabLayout sliderIndicator;
+    private RecyclerView recyclerReviews;
+    private TextView tvName, tvId, tvCapacity, tvSize, tvBed, tvView, tvPrice, tvOffer, tvRefund, tvAC, tvAmenities, txtAvailabilityStatus, txtReviewCount;
+    private MaterialButton btnBookNow;
 
-    // Text Views
-    TextView tvName, tvId, tvCapacity, tvSize, tvBed,
-            tvView, tvPrice, tvOffer, tvRefund,
-            tvAC, tvAmenities, txtAvailabilityStatus;
+    private String roomId, roomName, price;
+    private boolean isBookedByCurrentUser = false;
+    private boolean isBookedByOther = false;
+    private String currentBookingId = "";
 
-    MaterialButton btnBookNow;
-
-    // Data for Logic
-    String roomId, roomName, price;
-    boolean isBookedByCurrentUser = false;
-    boolean isBookedByOther = false;
-    String currentBookingId = "";
+    private DatabaseReference bookingsRef, reviewsRef;
+    private ValueEventListener bookingsListener, reviewsListener;
+    private List<ReviewModel> reviewList;
+    private ReviewAdapter reviewAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_room_full_details);
 
-        // 1. Initialize Views
+        initViews();
+        receiveAndSetData();
+        setupImageSlider();
+        setupReviews();
+        checkRoomAvailability();
+
+        btnBookNow.setOnClickListener(v -> handleBookingAction());
+    }
+
+    private void initViews() {
         roomImageSlider = findViewById(R.id.roomImageSlider);
         sliderIndicator = findViewById(R.id.sliderIndicator);
         recyclerReviews = findViewById(R.id.recyclerReviews);
-
         tvName = findViewById(R.id.fullName);
         tvId = findViewById(R.id.fullId);
         tvCapacity = findViewById(R.id.fullCapacity);
@@ -66,190 +62,152 @@ public class RoomFullDetailsActivity extends AppCompatActivity {
         tvBed = findViewById(R.id.fullBed);
         tvView = findViewById(R.id.fullView);
         tvPrice = findViewById(R.id.fullPrice);
-        tvOffer = findViewById(R.id.fullOffer);
         tvRefund = findViewById(R.id.fullRefund);
-        tvAC = findViewById(R.id.fullAC);
         tvAmenities = findViewById(R.id.fullAmenities);
         txtAvailabilityStatus = findViewById(R.id.txtAvailabilityStatus);
+        txtReviewCount = findViewById(R.id.txtReviewCount);
         btnBookNow = findViewById(R.id.btnBookNow);
 
-        // 2. Receive Data from Intent
+        // FIXED: These lines must match the IDs added in the XML below
+        tvOffer = findViewById(R.id.fullOffer);
+        tvAC = findViewById(R.id.fullAC);
+    }
+
+    private void receiveAndSetData() {
         Intent intent = getIntent();
         roomName = intent.getStringExtra("roomName");
-        // Ensure roomId is passed! If null, fallback to using the name as ID.
         roomId = intent.getStringExtra("roomId");
         if (roomId == null) roomId = roomName;
+        price = intent.getStringExtra("roomPrice");
 
-        price = intent.getStringExtra("price");
-
-        // Set static texts
-        tvName.setText(roomName);
+        tvName.setText(roomName != null ? roomName : "Luxury Room");
         tvId.setText("Room ID: " + roomId);
         tvCapacity.setText(intent.getStringExtra("capacity"));
         tvSize.setText(intent.getStringExtra("size"));
         tvBed.setText(intent.getStringExtra("bed"));
         tvView.setText(intent.getStringExtra("view"));
-        tvPrice.setText(price);
+        tvPrice.setText(price != null ? price : "Contact for Price");
         tvOffer.setText(intent.getStringExtra("offer"));
         tvRefund.setText("Policy: " + intent.getStringExtra("refund"));
-        tvAC.setText("AC Type: " + intent.getStringExtra("ac"));
+        tvAC.setText("AC: " + intent.getStringExtra("ac"));
         tvAmenities.setText("Amenities: " + intent.getStringExtra("amenities"));
-
-        // 3. Setup New Features
-        setupImageSlider();
-        checkRoomAvailability();
-        setupReviews();
-
-        // 4. Button Logic
-        btnBookNow.setOnClickListener(v -> {
-            if (isBookedByOther) {
-                Toast.makeText(this, "Room is currently occupied.", Toast.LENGTH_SHORT).show();
-            } else if (isBookedByCurrentUser) {
-                cancelBooking();
-            } else {
-                Intent bookingIntent = new Intent(RoomFullDetailsActivity.this, BookingActivity.class);
-                bookingIntent.putExtra("roomName", roomName);
-                bookingIntent.putExtra("roomPrice", price);
-                bookingIntent.putExtra("roomId", roomId);
-                startActivity(bookingIntent);
-            }
-        });
     }
 
+    // ... (Keep your existing setupImageSlider, handleBookingAction, checkRoomAvailability, updateUI, and cancelBooking methods here) ...
+
     private void setupImageSlider() {
-        // Mock images for slider (Ideally, pass specific image resources via Intent)
-        List<Integer> images = new ArrayList<>();
-        images.add(R.drawable.luxury1);
-        images.add(R.drawable.deluxe1);
-        images.add(R.drawable.family1);
-        images.add(R.drawable.hotel1);
-
-        ImageSliderAdapter adapter = new ImageSliderAdapter(this, images);
+        ImageSliderAdapter adapter = new ImageSliderAdapter(this);
         roomImageSlider.setAdapter(adapter);
-
         new TabLayoutMediator(sliderIndicator, roomImageSlider, (tab, position) -> {}).attach();
     }
 
     private void setupReviews() {
         recyclerReviews.setLayoutManager(new LinearLayoutManager(this));
-        List<ReviewModel> reviews = new ArrayList<>();
-        reviews.add(new ReviewModel("Michael B.", "5.0", "Absolutely stunning suite."));
-        reviews.add(new ReviewModel("Sarah J.", "4.8", "Great view, but room service was slow."));
-        reviews.add(new ReviewModel("David R.", "5.0", "Worth every penny for the ocean view!"));
+        reviewList = new ArrayList<>();
+        reviewAdapter = new ReviewAdapter(this, reviewList);
+        recyclerReviews.setAdapter(reviewAdapter);
 
-        ReviewAdapter adapter = new ReviewAdapter(this, reviews);
-        recyclerReviews.setAdapter(adapter);
-    }
-
-    // 🔥 LOGIC TO CHECK IF BOOKED
-    private void checkRoomAvailability() {
-        DatabaseReference bookingsRef = FirebaseDatabase.getInstance().getReference("Bookings");
-
-        // Safety check for null user
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
-        String myUid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-
-        bookingsRef.addValueEventListener(new ValueEventListener() {
+        reviewsRef = FirebaseDatabase.getInstance().getReference("Reviews").child(roomId);
+        reviewsListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                isBookedByOther = false;
+                reviewList.clear();
+                for (DataSnapshot data : snapshot.getChildren()) {
+                    ReviewModel review = data.getValue(ReviewModel.class);
+                    if (review != null) reviewList.add(review);
+                }
+                reviewAdapter.notifyDataSetChanged();
+                if (txtReviewCount != null) {
+                    txtReviewCount.setText("(" + reviewList.size() + " Reviews)");
+                }
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {}
+        };
+        reviewsRef.addValueEventListener(reviewsListener);
+    }
+
+    private void handleBookingAction() {
+        if (isBookedByOther) {
+            Toast.makeText(this, "Room is currently occupied.", Toast.LENGTH_SHORT).show();
+        } else if (isBookedByCurrentUser) {
+            cancelBooking();
+        } else {
+            Intent bookingIntent = new Intent(this, BookingActivity.class);
+            bookingIntent.putExtra("roomName", roomName);
+            bookingIntent.putExtra("roomPrice", price);
+            bookingIntent.putExtra("roomId", roomId);
+            startActivity(bookingIntent);
+        }
+    }
+
+    private void checkRoomAvailability() {
+        bookingsRef = FirebaseDatabase.getInstance().getReference("Bookings");
+        String currentUid = FirebaseAuth.getInstance().getUid();
+        if (currentUid == null) return;
+
+        bookingsListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
                 isBookedByCurrentUser = false;
-                long checkoutTime = 0;
-
-                // Iterate through all Users
+                isBookedByOther = false;
                 for (DataSnapshot userSnapshot : snapshot.getChildren()) {
-                    String userUid = userSnapshot.getKey();
-
-                    // Iterate through bookings for that User
-                    for (DataSnapshot booking : userSnapshot.getChildren()) {
-                        String bRoomId = booking.child("roomId").getValue(String.class);
-                        String bName = booking.child("roomName").getValue(String.class);
-                        String bStatus = booking.child("status").getValue(String.class);
-                        String bCheckOut = booking.child("checkOut").getValue(String.class);
-
-                        // Match logic: Check ID first, then Name
-                        boolean matchesRoom = (bRoomId != null && bRoomId.equals(roomId)) ||
-                                (bName != null && bName.equals(roomName));
-
-                        if (matchesRoom && "Confirmed".equals(bStatus)) {
-                            // Check date logic
-                            if (isDateActive(bCheckOut)) {
-                                if (userUid.equals(myUid)) {
-                                    isBookedByCurrentUser = true;
-                                    currentBookingId = booking.getKey();
-                                } else {
-                                    isBookedByOther = true;
-                                    checkoutTime = parseDate(bCheckOut).getTime();
-                                }
+                    String userKey = userSnapshot.getKey();
+                    for (DataSnapshot bookingSnapshot : userSnapshot.getChildren()) {
+                        String bRoomName = bookingSnapshot.child("roomName").getValue(String.class);
+                        if (bRoomName != null && bRoomName.equals(roomName)) {
+                            if (userKey != null && userKey.equals(currentUid)) {
+                                isBookedByCurrentUser = true;
+                                currentBookingId = bookingSnapshot.getKey();
+                            } else {
+                                isBookedByOther = true;
                             }
                         }
                     }
                 }
-                updateUIBasedOnStatus(checkoutTime);
+                updateUI();
             }
-
             @Override
             public void onCancelled(@NonNull DatabaseError error) {}
-        });
+        };
+        bookingsRef.addValueEventListener(bookingsListener);
     }
 
-    private void updateUIBasedOnStatus(long checkoutTimeMs) {
-        if (isBookedByCurrentUser) {
-            txtAvailabilityStatus.setText("● Booked by You");
-            txtAvailabilityStatus.setTextColor(Color.YELLOW);
-            txtAvailabilityStatus.setBackgroundColor(Color.parseColor("#33FFFF00"));
-
-            btnBookNow.setText("Cancel Booking");
-            btnBookNow.setBackgroundColor(Color.parseColor("#FF5252")); // Red
-            btnBookNow.setEnabled(true);
-
-        } else if (isBookedByOther) {
-            txtAvailabilityStatus.setText("● Occupied");
+    private void updateUI() {
+        if (isBookedByOther) {
+            txtAvailabilityStatus.setText("Status: Occupied");
             txtAvailabilityStatus.setTextColor(Color.RED);
-            txtAvailabilityStatus.setBackgroundColor(Color.parseColor("#33FF0000"));
-
-            SimpleDateFormat sdf = new SimpleDateFormat("dd MMM", Locale.getDefault());
-            String dateStr = checkoutTimeMs > 0 ? sdf.format(new Date(checkoutTimeMs)) : "Checkout";
-
-            btnBookNow.setText("Available after " + dateStr);
+            btnBookNow.setText("Occupied");
             btnBookNow.setEnabled(false);
-            btnBookNow.setBackgroundColor(Color.GRAY);
-
-        } else {
-            txtAvailabilityStatus.setText("● Available Now");
-            txtAvailabilityStatus.setTextColor(Color.parseColor("#00FFAA")); // Green
-            txtAvailabilityStatus.setBackgroundColor(Color.parseColor("#1A00FFAA"));
-
-            btnBookNow.setText("Reserve Room");
+            btnBookNow.setBackgroundColor(Color.LTGRAY);
+        } else if (isBookedByCurrentUser) {
+            txtAvailabilityStatus.setText("Status: Booked by You");
+            txtAvailabilityStatus.setTextColor(Color.BLUE);
+            btnBookNow.setText("Cancel Booking");
             btnBookNow.setEnabled(true);
-            btnBookNow.setBackgroundColor(Color.parseColor("#F5D76E")); // Gold
+            btnBookNow.setBackgroundColor(Color.RED);
+        } else {
+            txtAvailabilityStatus.setText("Status: Available");
+            txtAvailabilityStatus.setTextColor(Color.GREEN);
+            btnBookNow.setText("Confirm Luxury Booking");
+            btnBookNow.setEnabled(true);
+            btnBookNow.setBackgroundColor(ContextCompat.getColor(this, R.color.purple_500));
         }
     }
 
     private void cancelBooking() {
-        if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("Bookings")
-                .child(uid).child(currentBookingId);
-
-        // Update status to Cancelled so history is kept, but room is freed
-        ref.child("status").setValue("Cancelled").addOnSuccessListener(aVoid -> {
-            Toast.makeText(this, "Booking Cancelled. Room is now available.", Toast.LENGTH_SHORT).show();
-        });
+        String uid = FirebaseAuth.getInstance().getUid();
+        if (uid != null && !currentBookingId.isEmpty()) {
+            FirebaseDatabase.getInstance().getReference("Bookings")
+                    .child(uid).child(currentBookingId).removeValue()
+                    .addOnSuccessListener(aVoid -> Toast.makeText(this, "Booking Cancelled", Toast.LENGTH_SHORT).show());
+        }
     }
 
-    // Helper: Check if Checkout Date is in the future
-    private boolean isDateActive(String checkoutDateStr) {
-        try {
-            Date checkout = parseDate(checkoutDateStr);
-            return new Date().before(checkout); // Returns true if today < checkout
-        } catch (Exception e) { return false; }
-    }
-
-    private Date parseDate(String dateStr) {
-        try {
-            return new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).parse(dateStr);
-        } catch (ParseException e) { return new Date(); }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (bookingsRef != null && bookingsListener != null) bookingsRef.removeEventListener(bookingsListener);
+        if (reviewsRef != null && reviewsListener != null) reviewsRef.removeEventListener(reviewsListener);
     }
 }

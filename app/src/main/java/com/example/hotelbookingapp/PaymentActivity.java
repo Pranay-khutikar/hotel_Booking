@@ -47,27 +47,47 @@ public class PaymentActivity extends AppCompatActivity {
                 return;
             }
 
-            // 🔥 FIREBASE: Save booking under User UID
-            String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-            DatabaseReference ref = FirebaseDatabase.getInstance().getReference("Bookings").child(uid);
+            // Save booking to Firebase
+            saveBookingToFirebase();
+        });
+    }
 
-            HashMap<String, Object> booking = new HashMap<>();
-            booking.put("roomName", roomName);
-            booking.put("guestName", guestName);
-            booking.put("checkIn", checkIn);
-            booking.put("checkOut", checkOut);
-            booking.put("totalPrice", totalPrice);
-            booking.put("status", "Confirmed");
+    private void saveBookingToFirebase() {
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("Bookings").child(uid);
 
-            ref.push().setValue(booking).addOnCompleteListener(task -> {
+        HashMap<String, Object> booking = new HashMap<>();
+        booking.put("roomName", roomName);
+        booking.put("roomId", roomId); // Added ID
+        booking.put("guestName", guestName);
+        booking.put("guests", guests);
+        booking.put("checkIn", checkIn);
+        booking.put("checkOut", checkOut);
+        booking.put("totalPrice", totalPrice);
+        booking.put("status", "Confirmed");
+
+        // Generate a unique key for the booking
+        String bookingId = ref.push().getKey();
+
+        if (bookingId != null) {
+            ref.child(bookingId).setValue(booking).addOnCompleteListener(task -> {
                 if (task.isSuccessful()) {
-                    Toast.makeText(this, "Booking Confirmed in Cloud! ✅", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(this, RoomConfirmationActivity.class);
-                    // Pass extras as usual...
+                    Toast.makeText(this, "Payment Successful!", Toast.LENGTH_SHORT).show();
+
+                    // Navigate to Confirmation
+                    Intent intent = new Intent(PaymentActivity.this, RoomConfirmationActivity.class);
+                    intent.putExtra("roomName", roomName);
+                    intent.putExtra("roomId", roomId);
+                    intent.putExtra("checkIn", checkIn);
+                    intent.putExtra("checkOut", checkOut);
+                    intent.putExtra("guests", guests);
+                    intent.putExtra("totalPrice", totalPrice);
                     startActivity(intent);
                     finish();
+                } else {
+                    Toast.makeText(this, "Booking Failed: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                 }
             });
-        });
+        }
     }
 }
